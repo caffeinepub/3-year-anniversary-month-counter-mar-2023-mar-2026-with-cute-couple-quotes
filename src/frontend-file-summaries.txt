@@ -1,0 +1,10 @@
+{
+  "frontend/src/index.css": "Global styles with warm romantic OKLCH color palette (blush, coral, cream, brown) for both light and dark modes, custom animations, and serif typography base.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended romantic color tokens, custom font families (serif/display), soft shadows, and fade-in/pulse animations.",
+  "frontend/src/lib/monthRange.ts": "Utility functions to generate inclusive month range from March 2023 to March 2026, compute current month status, and determine if timeline is not-started/in-range/complete.",
+  "frontend/src/lib/quotes.ts": "Collection of 37 unique cute couple quotes and helper function to assign quotes deterministically to each month in the timeline.",
+  "frontend/src/components/MonthNavigator.tsx": "Navigation component with previous/next buttons and month dropdown selector that clamps navigation within the valid range.",
+  "frontend/src/components/MonthTimeline.tsx": "Timeline component rendering all months with quotes, heart icons, and auto-scroll behavior to highlight the selected month.",
+  "frontend/src/App.tsx": "Main application component with hero section, anniversary stats cards, current month status display, sticky navigation, and complete month timeline with romantic theme.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks (empty as this is a frontend-only app with no backend calls)."
+}

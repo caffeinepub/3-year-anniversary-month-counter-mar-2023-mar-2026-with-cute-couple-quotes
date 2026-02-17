@@ -1,0 +1,57 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T05:07:37.487Z",
+  "summary": "Implements core month-range utilities, timeline rendering with quotes, navigation (prev/next + select) and romantic theming. However, the diff introduces unrequested authentication/actor/query infrastructure and does not provide evidence that the required generated image assets exist under the specified public assets directory.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Add generated static image assets under frontend/public/assets/generated and render them in the UI (no backend calls).",
+      "reason": "The UI references the required images by path, but the diff summary does not show any files added under frontend/public/assets/generated, so there is no evidence the required static assets are actually present in the repository at the required location.",
+      "evidence": [
+        "frontend/src/App.tsx (references /assets/generated/hearts-pattern.dim_1024x1024.png and /assets/generated/anniversary-hero.dim_1600x900.png)",
+        "frontend/src/components/MonthTimeline.tsx (references /assets/generated/heart-icon.dim_128x128.png)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider and related login/identity management hook included and wired into the app.",
+      "reason": "User authentication (Internet Identity) was explicitly listed as a non-goal; the diff adds and uses an InternetIdentityProvider and a substantial useInternetIdentity implementation.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Backend actor + frontend actor-creation hook and React Query setup for backend querying.",
+      "reason": "Build request says backend work is not needed (frontend-only) and also forbids editing certain hook files; diff adds backend/main.mo and introduces useActor + React Query plumbing that is not required for a static month counter/quotes page.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/MonthNavigator.tsx",
+    "frontend/src/components/MonthTimeline.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/monthRange.ts",
+    "frontend/src/lib/quotes.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

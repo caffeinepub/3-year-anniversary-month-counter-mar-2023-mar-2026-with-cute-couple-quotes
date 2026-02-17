@@ -1,0 +1,139 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Anniversary Month Counter (Mar 2023–Mar 2026) with Quotes Timeline",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Single-page month range counter showing total inclusive months and current month index based on local date, with clear in-range/out-of-range status.",
+      "acceptanceCriteria": [
+        "The UI displays the start month (March 2023) and end month (March 2026).",
+        "The UI shows the total number of months in the inclusive range (e.g., 37 months for Mar 2023–Mar 2026 inclusive).",
+        "When the current date is within the range, the UI highlights the current month and shows its position (e.g., “Month 10 of 37”).",
+        "When the current date is outside the range, the UI still renders correctly and indicates whether the timeline has not started yet or is complete."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/monthRange.ts",
+          "operation": "create",
+          "description": "Implement client-side month-range utilities (generate inclusive months, compute total months, compute local-date current index, and derive not-started/complete/in-range status) for Mar 2023 through Mar 2026."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page UI shell and render the month range summary (start/end labels, total months, and current month position/status) using the month-range utilities."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Month-by-month timeline from Mar 2023 to Mar 2026 with embedded cute couple quotes (>=12 unique) displayed per month.",
+      "acceptanceCriteria": [
+        "The timeline contains one entry per month from Mar 2023 through Mar 2026 inclusive.",
+        "Each month entry displays the month label (e.g., “March 2024”) and a cute couple quote in English.",
+        "At least 12 unique quotes are included, and quotes may repeat only if the total month count exceeds the number of unique quotes.",
+        "Quotes are embedded client-side (no backend dependency required)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/quotes.ts",
+          "operation": "create",
+          "description": "Add a curated list of at least 12 unique, romantic/cute couple quotes (English) and helper logic to assign quotes to months deterministically (repeating only as needed)."
+        },
+        {
+          "path": "frontend/src/components/MonthTimeline.tsx",
+          "operation": "create",
+          "description": "Create a timeline/list component that renders one entry per month from the generated month list, showing the formatted month label and the assigned quote (client-side only)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MonthTimeline into the single page and pass the generated month list and quote assignment so all months from Mar 2023–Mar 2026 render."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Navigation controls to jump to any month (select + prev/next) and auto scroll/focus the selected month entry while staying within range.",
+      "acceptanceCriteria": [
+        "Users can select any month in the Mar 2023–Mar 2026 range and the UI navigates to that entry.",
+        "Previous/Next controls (or equivalent) do not navigate outside the range.",
+        "The currently selected month is visually distinguished from other months."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MonthNavigator.tsx",
+          "operation": "create",
+          "description": "Create navigation UI (month dropdown/select plus Previous/Next controls) that clamps navigation within Mar 2023–Mar 2026 and exposes the selected month to the parent."
+        },
+        {
+          "path": "frontend/src/components/MonthTimeline.tsx",
+          "operation": "modify",
+          "description": "Add stable DOM anchors/ids per month and support receiving a selected month key to visually distinguish it and allow scroll/focus behavior (e.g., scrollIntoView) without navigating outside the list."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Manage selected-month state, connect MonthNavigator to MonthTimeline, and trigger automatic scroll/focus to the selected month; initialize selection to the current month when in-range, otherwise to start/end appropriately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Romantic, coherent visual theme (no blue/purple) with consistent palette, typography, spacing, and responsive styling across the page.",
+      "acceptanceCriteria": [
+        "The app uses a consistent theme across header, counters, timeline entries, and controls.",
+        "The primary palette is not blue/purple (e.g., warm neutrals, blush, coral, cream, deep brown/charcoal accents).",
+        "All text is legible with adequate contrast and responsive layout works on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme styles (including warm, romantic CSS variables used by Tailwind/shadcn conventions) and base typography/layout rules; ensure palette avoids blue/purple and maintains contrast."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout structure (header/hero, counter cards/sections, navigator, timeline) and Tailwind styling for spacing/typography/responsiveness aligned with the romantic theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add required generated static images under frontend/public/assets/generated and render them responsively in the UI without backend calls.",
+      "acceptanceCriteria": [
+        "All required generated images are present under frontend/public/assets/generated.",
+        "The UI renders the images without backend calls (e.g., as hero/background/decoration).",
+        "Images are responsive and do not cause layout shift issues."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/anniversary-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero illustration asset at frontend/public/assets/generated/anniversary-hero.dim_1600x900.png for use in the page design."
+        },
+        {
+          "path": "frontend/public/assets/generated/hearts-pattern.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated seamless background pattern asset at frontend/public/assets/generated/hearts-pattern.dim_1024x1024.png for subtle page background styling."
+        },
+        {
+          "path": "frontend/public/assets/generated/heart-icon.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated heart icon asset at frontend/public/assets/generated/heart-icon.dim_128x128.png for use as a decorative marker/icon in the UI."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render frontend/public/assets/generated/anniversary-hero.dim_1600x900.png in the hero area with fixed dimensions/aspect handling to avoid layout shift, and incorporate frontend/public/assets/generated/hearts-pattern.dim_1024x1024.png as a subtle background treatment."
+        },
+        {
+          "path": "frontend/src/components/MonthTimeline.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/heart-icon.dim_128x128.png as a decorative element (e.g., timeline marker) with responsive sizing and appropriate alt text."
+        }
+      ]
+    }
+  ]
+}

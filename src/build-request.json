@@ -1,0 +1,109 @@
+{
+  "kind": "build_request",
+  "title": "3-Year Anniversary Month Counter (Mar 2023 → Mar 2026) with Cute Couple Quotes",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page website that counts the months from March 2023 through March 2026 (inclusive) and clearly shows (a) the total number of months in the range and (b) the current month index within that range based on the user’s local date.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website counting months from March of 2023 till March of 2026"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI displays the start month (March 2023) and end month (March 2026).",
+        "The UI shows the total number of months in the inclusive range (e.g., 37 months for Mar 2023–Mar 2026 inclusive).",
+        "When the current date is within the range, the UI highlights the current month and shows its position (e.g., “Month 10 of 37”).",
+        "When the current date is outside the range, the UI still renders correctly and indicates whether the timeline has not started yet or is complete."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a month-by-month timeline/list from March 2023 to March 2026 (inclusive), where each month has an associated cute couple quote suitable for a 3-year anniversary theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "with cute couple quotes for 3 year anniversary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The timeline contains one entry per month from Mar 2023 through Mar 2026 inclusive.",
+        "Each month entry displays the month label (e.g., “March 2024”) and a cute couple quote in English.",
+        "At least 12 unique quotes are included, and quotes may repeat only if the total month count exceeds the number of unique quotes.",
+        "Quotes are embedded client-side (no backend dependency required)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add simple navigation to explore the timeline: allow users to jump to a specific month (e.g., via a dropdown/select or previous/next controls) and automatically scroll/focus the selected month entry.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can select any month in the Mar 2023–Mar 2026 range and the UI navigates to that entry.",
+        "Previous/Next controls (or equivalent) do not navigate outside the range.",
+        "The currently selected month is visually distinguished from other months."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a coherent, romantic visual theme suitable for a couple’s 3-year anniversary (avoid blue/purple): choose a consistent color palette, typography, spacing, and component styling and apply it across the page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent theme across header, counters, timeline entries, and controls.",
+        "The primary palette is not blue/purple (e.g., warm neutrals, blush, coral, cream, deep brown/charcoal accents).",
+        "All text is legible with adequate contrast and responsive layout works on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add generated static image assets and render them in the UI as part of the page design (loaded from frontend/public/assets/generated, not via the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required generated images are present under frontend/public/assets/generated.",
+        "The UI renders the images without backend calls (e.g., as hero/background/decoration).",
+        "Images are responsive and do not cause layout shift issues."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx.",
+    "Keep backend as a single Motoko actor; only add backend work if strictly necessary (this build can be frontend-only)."
+  ],
+  "nonGoals": [
+    "User authentication (Internet Identity).",
+    "Persisting quotes or timeline state on-chain.",
+    "Real-time features (chat, presence, live updates).",
+    "External API integrations for quotes or images."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Romantic anniversary hero illustration with a cute couple silhouette and warm pastel accents (anniversary-hero.dim_1600x900.png)",
+      "Seamless subtle hearts pattern background in warm neutral tones (hearts-pattern.dim_1024x1024.png)",
+      "Small heart icon set, simple flat style (heart-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

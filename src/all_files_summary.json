@@ -1,0 +1,19 @@
+{
+  "backend/main.mo": "Empty actor definition for backend canister.",
+  "feature_evidence.json": "Feature evidence file listing features, related files, components, tests, and confidence levels.",
+  "frontend-file-summaries.txt": "Prewritten summaries of core frontend files including styles, config, utilities, components, and hooks.",
+  "frontend/index.css": "Tailwind base/style variables defining light and dark romantic color palettes and global styling.",
+  "frontend/index.html": "Basic HTML shell loading the React app via main.tsx.",
+  "frontend/src/App.tsx": "Main React component rendering hero section, stats, navigation, and full month timeline with romantic theme.",
+  "frontend/src/components/MonthNavigator.tsx": "Component providing previous/next buttons and a month dropdown to change selected month.",
+  "frontend/src/components/MonthTimeline.tsx": "Component displaying all months with quotes and auto-scrolling to the selected month.",
+  "frontend/src/hooks/useActor.ts": "Hook creating and updating an authenticated or anonymous backend actor using React Query.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity auth provider and hook handling login, identity loading, and status management.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder for frontend-only query hooks.",
+  "frontend/src/index.css": "Defines Tailwind base layers and a custom romantic color palette with light/dark theme variables and typography.",
+  "frontend/src/lib/monthRange.ts": "Generates a month list from March 2023 to March 2026 and computes the user’s current position in that range.",
+  "frontend/src/lib/quotes.ts": "Provides a list of romantic quotes and assigns one deterministically to each month.",
+  "frontend/src/main.tsx": "Bootstraps the React app with React Query and the Internet Identity provider.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, fonts, animations, and plugins for the romantic theme.",
+  "project_state.json": "Describes project goals, features, and requirements for the anniversary timeline and quotes website."
+}
