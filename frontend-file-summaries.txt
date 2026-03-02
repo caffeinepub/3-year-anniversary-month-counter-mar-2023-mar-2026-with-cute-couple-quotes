@@ -1,0 +1,19 @@
+{
+  "frontend/src/index.css": "Global styles with warm romantic OKLCH color palette, refined typography using Inter for body text and Georgia for headings, improved letter spacing and line height for better readability, and maintained warm romantic color tokens for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with romantic color tokens, refined font stack with Inter as primary sans-serif, softer shadows for a more subtle aesthetic, and custom keyframe animations for modal transitions and fade-in effects.",
+  "frontend/src/lib/monthRange.ts": "Utility functions to generate inclusive month range from March 2023 to March 2026, compute current month status, and determine if timeline is not-started/in-range/complete.",
+  "frontend/src/lib/quotes.ts": "Collection of 37 unique cute couple quotes and helper function to assign quotes deterministically to each month in the timeline.",
+  "frontend/src/components/MonthNavigator.tsx": "Navigation component with previous/next buttons and month dropdown selector; refined styling with less rounded corners (rounded-lg instead of rounded-full) and subtle border transitions for a more mature aesthetic.",
+  "frontend/src/components/MonthTimeline.tsx": "Timeline component rendering clickable month cards with quotes and heart icons; asset paths updated to use assetUrl helper for IC asset canister compatibility.",
+  "frontend/src/App.tsx": "Main application component with hero section, anniversary stats, month timeline, love-letter modal integration, Pick a Gift wheel section, and footer with Share button; all asset paths now use the assetUrl helper for production compatibility.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks (empty as this is a frontend-only app with no backend calls).",
+  "frontend/src/lib/loveLetterCopy.ts": "Contains 37 unique, heartfelt love letters mapped to each month from March 2023 to March 2026, progressing emotionally from shy confessions to bold declarations, incorporating all required affectionate nicknames (hon, baby, cutie, pookie, baby boy, jaan).",
+  "frontend/src/components/LoveLetterModal.tsx": "Modal component displaying month-specific love letters with animated entrance/exit transitions, close button, Escape key support, and focus management; refined styling with improved padding, typography, and elegant gradients for a more polished look.",
+  "frontend/src/components/PickAGiftWheel.tsx": "Interactive spin-the-wheel component with 5 segments, animated spinning, result display, 2 free spins per session enforcement, and graceful audio handling; audio path updated to use assetUrl helper for production compatibility.",
+  "frontend/src/lib/pickAGiftSession.ts": "Session storage utilities for tracking and persisting spin count (2 free spins) within the same browser session, with functions to get, decrement, and reset spins.",
+  "frontend/PUBLISHING.md": "Comprehensive mainnet deployment guide covering dfx setup, identity/cycles management, build/deploy commands, URL retrieval, canister management, production readiness checklist (asset loading, core interactions, console errors, responsive design, performance), and troubleshooting.",
+  "frontend/index.html": "HTML entry point with concise user-friendly title \"Our Journey\" for production browser tabs.",
+  "frontend/src/lib/assetUrl.ts": "Utility function to resolve public asset URLs safely for production/IC hosting by converting relative paths to absolute-from-base URLs.",
+  "frontend/src/lib/shareLink.ts": "Share link utilities with clipboard API feature detection, async copy function, and fallback support returning success status, message, and URL.",
+  "frontend/src/components/ShareLinkControl.tsx": "Share button component with clipboard copy functionality, success/error states, and manual copy fallback UI with selectable text input."
+}

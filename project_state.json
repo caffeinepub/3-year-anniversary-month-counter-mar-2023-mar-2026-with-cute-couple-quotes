@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 13,
+  "summary": "Build a romantic anniversary single-page website that counts months from March 2023 through March 2026, displays a month-by-month timeline with cute quotes, and adds interactive month entries that open a love-letter style message addressing him with cute nicknames.",
+  "architectural_notes": [
+    "Ensure new love-letter text is original (inspired by online examples but not copied verbatim) to avoid plagiarism/copyright issues.",
+    "Define spin-the-wheel state rules: 2 free spins per user/session (persist via localStorage or equivalent), clear UI for remaining spins, and deterministic segment list (5 items).",
+    "If adding wheel spin audio, keep it subtle, allow mute/disable, and ensure it respects browser autoplay/user-gesture requirements."
+  ],
+  "known_issues": [
+    "Current love-letter content is repetitive; needs unique per-month messages with a clear emotional progression.",
+    "Top-of-page copy currently mentions a specific month (e.g., February) in a way the user wants removed.",
+    "Overall aesthetic feels too childish; needs a more mature romantic look."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-website-that-counts-the-months-from-march-2023-through-march-2026-inclusive-and-clearly-shows-a-the-total-number-of-months-in-the-range-and-b-the-current-month-index-within-that-range-based-on-the-user-s-local-date",
+      "title": "Create a single-page website that counts the months from March 2023 through March 2026 (inclusive) and clearly shows (a) the total number of months in the range and (b) the current month index within that range based on the user’s local date.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-month-by-month-timeline-list-from-march-2023-to-march-2026-inclusive-where-each-month-has-an-associated-cute-couple-quote-suitable-for-a-3-year-anniversary-theme",
+      "title": "Implement a month-by-month timeline/list from March 2023 to March 2026 (inclusive), where each month has an associated cute couple quote suitable for a 3-year anniversary theme.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-simple-navigation-to-explore-the-timeline-allow-users-to-jump-to-a-specific-month-e-g-via-a-dropdown-select-or-previous-next-controls-and-automatically-scroll-focus-the-selected-month-entry",
+      "title": "Add simple navigation to explore the timeline: allow users to jump to a specific month (e.g., via a dropdown/select or previous/next controls) and automatically scroll/focus the selected month entry.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-romantic-visual-theme-suitable-for-a-couple-s-3-year-anniversary-avoid-blue-purple-choose-a-consistent-color-palette-typography-spacing-and-component-styling-and-apply-it-across-the-page",
+      "title": "Add a coherent, romantic visual theme suitable for a couple’s 3-year anniversary (avoid blue/purple): choose a consistent color palette, typography, spacing, and component styling and apply it across the page.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-and-render-them-in-the-ui-as-part-of-the-page-design-loaded-from-frontend-public-assets-generated-not-via-the-backend",
+      "title": "Add generated static image assets and render them in the UI as part of the page design (loaded from frontend/public/assets/generated, not via the backend).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-each-month-entry-in-the-march-2023-march-2026-timeline-clickable-tappable-and-open-a-love-letter-style-overlay-modal-dialog-for-the-clicked-month",
+      "title": "Make each month entry in the March 2023–March 2026 timeline clickable/tappable and open a love-letter style overlay (modal/dialog) for the clicked month.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-english-love-letter-copy-that-expresses-1-happiness-to-be-his-and-2-that-he-could-never-know-how-much-the-speaker-s-heart-yearns-for-him-the-letter-must-address-him-using-affectionate-nicknames-including-hon-baby-cutie-pookie-baby-boy-and-jaan",
+      "title": "Create English love-letter copy that expresses: (1) happiness to be his, and (2) that he could never know how much the speaker’s heart yearns for him; the letter must address him using affectionate nicknames including: “hon”, “baby”, “cutie”, “pookie”, “baby boy”, and “jaan”.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-clear-ways-to-close-the-love-letter-modal-overlay-and-ensure-basic-accessibility-behavior",
+      "title": "Provide clear ways to close the love-letter modal/overlay and ensure basic accessibility behavior.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-the-month-by-month-love-letter-content-so-that-every-month-march-2023-through-march-2026-inclusive-has-a-unique-non-repetitive-heartfelt-message-that-feels-realistic-and-shows-a-clear-emotional-progression-early-months-should-read-like-shy-confessional-love-growing-into-bolder-deeper-love-in-later-months",
+      "title": "Rewrite the month-by-month love-letter content so that every month (March 2023 through March 2026, inclusive) has a unique, non-repetitive, heartfelt message that feels realistic and shows a clear emotional progression: early months should read like shy/confessional love growing into bolder, deeper love in later months.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-open-close-animations-to-the-love-letter-modal-so-that-when-a-month-is-opened-the-dialog-letter-content-animates-in-and-when-closed-it-animates-out-while-preserving-existing-close-behaviors-and-accessibility-focus-restoration-keyboard-and-click-to-close-mechanisms",
+      "title": "Add open/close animations to the love-letter modal so that when a month is opened the dialog/letter content animates in, and when closed it animates out, while preserving existing close behaviors and accessibility (focus restoration, keyboard and click-to-close mechanisms).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-end-of-timeline-interactive-section-titled-pick-a-gift-that-contains-a-spin-the-wheel-ui-with-exactly-5-equal-segments-labeled-hugs-kisses-vids-pics-and-better-luck-next-time-and-enforce-a-limit-of-2-free-spins-per-user-session",
+      "title": "Add a new end-of-timeline interactive section titled “Pick a Gift” that contains a spin-the-wheel UI with exactly 5 equal segments labeled: “hugs”, “kisses”, “vids”, “pics”, and “better luck next time 😘”, and enforce a limit of 2 free spins per user/session.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-subtle-sound-effect-that-plays-when-the-user-starts-a-spin-on-the-pick-a-gift-wheel",
+      "title": "Add a subtle sound effect that plays when the user starts a spin on the “Pick a Gift” wheel.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-top-of-page-current-month-callout-that-says-we-are-currently-in-month-so-the-page-does-not-explicitly-announce-a-specific-current-month-e-g-february-at-the-beginning-of-the-page",
+      "title": "Remove the top-of-page current-month callout that says “We are currently in {Month}” so the page does not explicitly announce a specific current month (e.g., February) at the beginning of the page.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refine-the-overall-visual-design-to-feel-more-aesthetically-polished-and-less-childish-while-keeping-the-romantic-anniversary-theme-and-avoiding-blue-purple-tones",
+      "title": "Refine the overall visual design to feel more aesthetically polished and less childish, while keeping the romantic anniversary theme and avoiding blue/purple tones.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-step-by-step-publishing-guide-that-explains-how-to-deploy-the-app-to-the-internet-computer-mainnet-and-obtain-the-public-url-s-for-the-deployed-site",
+      "title": "Add a clear, step-by-step publishing guide that explains how to deploy the app to the Internet Computer mainnet and obtain the public URL(s) for the deployed site.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-and-adjust-production-metadata-so-the-published-site-has-a-clean-user-friendly-browser-title-when-deployed",
+      "title": "Verify and adjust production metadata so the published site has a clean, user-friendly browser title when deployed.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-perform-a-production-readiness-pass-to-ensure-the-deployed-build-works-correctly-when-served-from-an-ic-asset-canister-no-broken-asset-paths-images-load-and-the-app-boots-without-console-errors",
+      "title": "Perform a production readiness pass to ensure the deployed build works correctly when served from an IC asset canister (no broken asset paths, images load, and the app boots without console errors).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-in-app-share-control-that-lets-the-user-copy-the-current-site-url-to-the-clipboard-with-clear-english-success-failure-feedback",
+      "title": "Add a simple in-app “Share” control that lets the user copy the current site URL to the clipboard, with clear English success/failure feedback.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-run-a-production-readiness-pass-for-a-public-share-link-verify-there-are-no-broken-asset-paths-when-served-from-an-ic-asset-canister-and-the-app-boots-without-console-errors",
+      "title": "Run a production-readiness pass for a public share link: verify there are no broken asset paths when served from an IC asset canister and the app boots without console errors.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website that counts months from March 2023 to March 2026 (3-year anniversary timeline).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Include/display cute couple quotes themed around a 3-year anniversary.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Make each month entry clickable to open a love-letter message (e.g., modal/overlay) with affectionate text addressing him using cute nicknames (hon, baby, cutie, pookie, baby boy, jaan).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add animations when each love-letter modal/overlay opens (and/or closes) to enhance the interactive feel.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Rewrite the month-by-month letter content so each month has a unique, heartfelt message that progresses from shy early confessions to bolder later love; avoid repetitive phrasing.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add an end-of-timeline fun element: a “Pick a Gift” spin-the-wheel with 5 segments (hugs, kisses, vids, pics, better luck next time) and a limit of 2 free spins per user/session.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a subtle sound effect when the “Pick a Gift” wheel spins.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Remove/avoid showing a hard-coded current-month callout like “currently in February” at the beginning of the page (ensure current month display is not overly specific or awkward).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Adjust the visual design to be more aesthetically pleasing and less childish (more mature romantic styling).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Publish the finished anniversary single-page site (make it publicly accessible / production release).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "3-Year Anniversary Month Counter (Mar 2023 → Mar 2026) with Cute Couple Quotes",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

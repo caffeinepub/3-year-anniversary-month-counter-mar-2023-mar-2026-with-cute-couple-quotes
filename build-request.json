@@ -1,0 +1,68 @@
+{
+  "kind": "build_request",
+  "title": "Make the published draft ready to share",
+  "projectName": "Our Journey",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "text": "Add a simple in-app “Share” control that lets the user copy the current site URL to the clipboard, with clear English success/failure feedback.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Can you make the draft ready to share"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible “Share” button is available on the page (e.g., near the header or footer).",
+        "Clicking the button copies window.location.href to the clipboard when supported.",
+        "If copy succeeds, show a non-intrusive confirmation message in English (e.g., “Link copied to clipboard”).",
+        "If clipboard copy is unavailable or fails, show an English fallback message that instructs the user to manually copy the URL (and optionally reveal the URL in a selectable text field)."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Run a production-readiness pass for a public share link: verify there are no broken asset paths when served from an IC asset canister and the app boots without console errors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Can you make the draft ready to share"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All referenced static assets used by the UI load successfully in production build (including generated images under ./assets/generated/* and the wheel spin audio at ./assets/sfx/wheel-spin.mp3).",
+        "The app renders correctly when loaded from the deployed IC URL (icp0.io) and does not show blank content.",
+        "No uncaught errors appear in the browser console on initial load or when using core interactions (month navigation, opening/closing love letters, spinning the wheel)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/components/ui (shadcn components); compose them instead.",
+    "Do not edit immutable frontend hook/entry files (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Keep the backend as a single Motoko actor in backend/main.mo; only add backend logic if strictly necessary."
+  ],
+  "nonGoals": [
+    "Setting up a custom domain or DNS configuration for a custom link.",
+    "Adding third-party analytics, tracking, or external integrations."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Our Journey — Share control + production readiness",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "summary": "Add an in-app Share control to copy the current URL with clear success/failure feedback and a manual-copy fallback.",
+      "acceptanceCriteria": [
+        "A visible “Share” button is available on the page (e.g., near the header or footer).",
+        "Clicking the button copies window.location.href to the clipboard when supported.",
+        "If copy succeeds, show a non-intrusive confirmation message in English (e.g., “Link copied to clipboard”).",
+        "If clipboard copy is unavailable or fails, show an English fallback message that instructs the user to manually copy the URL (and optionally reveal the URL in a selectable text field)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ShareLinkControl.tsx",
+          "operation": "create",
+          "description": "Create a small Share UI component that uses shadcn-ui (e.g., the Button component) to trigger copying window.location.href via navigator.clipboard when available; show non-intrusive English success/failure feedback and a manual-copy fallback that reveals the URL in a selectable text field. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/shareLink.ts",
+          "operation": "create",
+          "description": "Add a small helper to encapsulate share-link copy behavior (feature-detect clipboard support, attempt copy, and provide a clean fallback message + URL string) so UI logic stays simple and testable."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ShareLinkControl into an always-visible location (preferably the footer or header area) so it is accessible on the page and uses the current window.location.href."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Harden asset URL handling and app boot behavior for IC asset-canister deployment to avoid broken assets and console errors.",
+      "acceptanceCriteria": [
+        "All referenced static assets used by the UI load successfully in production build (including generated images under ./assets/generated/* and the wheel spin audio at ./assets/sfx/wheel-spin.mp3).",
+        "The app renders correctly when loaded from the deployed IC URL (icp0.io) and does not show blank content.",
+        "No uncaught errors appear in the browser console on initial load or when using core interactions (month navigation, opening/closing love letters, spinning the wheel)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/assetUrl.ts",
+          "operation": "create",
+          "description": "Create a single utility for resolving public asset URLs safely for production/IC hosting (e.g., preferring absolute-from-base URLs) to prevent broken relative asset paths."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace direct relative references to generated assets with the shared assetUrl helper so the background pattern and hero image resolve correctly when served from an IC asset canister."
+        },
+        {
+          "path": "frontend/src/components/MonthTimeline.tsx",
+          "operation": "modify",
+          "description": "Update the heart icon image src to use the shared assetUrl helper to ensure generated assets load reliably in production."
+        },
+        {
+          "path": "frontend/src/components/PickAGiftWheel.tsx",
+          "operation": "modify",
+          "description": "Update the wheel spin audio path to use the shared assetUrl helper (ensuring the ./assets/sfx/wheel-spin.mp3 asset loads in production) while keeping existing graceful error handling to avoid uncaught console errors during playback/preload failures."
+        },
+        {
+          "path": "frontend/PUBLISHING.md",
+          "operation": "modify",
+          "description": "Add a brief production-readiness checklist section focused on verifying generated images and wheel-spin audio load from the deployed IC URL and confirming no console errors during core interactions."
+        }
+      ]
+    }
+  ]
+}
